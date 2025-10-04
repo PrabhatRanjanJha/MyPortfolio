@@ -1,0 +1,317 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+    margin: 0;
+    padding: 0; /*Space between the content and the border of an element*/
+    box-sizing: border-box; /*Controls how the width and height of the box is calculated*/
+    font-family: "Poppins", sans-serif;
+    color: white;
+    font-weight: 600;
+}
+
+body{
+    background: url('assets/bg.jpg');
+    width: 100%;
+    height: 100dvh; /*Dynamic viewport height ---> This dynamically (appearing/disappearing browser's mobile address bar) makes the element's height equal to 100% of the browser window height.*/
+    background-size: cover;
+    background-position: center;
+    display: flex; /*Makes the parent and the children elements (only) flexible to move or reposition*/
+    align-items: center; /*Deals with changes done to the axis perpendicular to the main axis [Default -> Vertical]*/
+    justify-content: left; /*Deals with changes done to the main axis -> can be horizontal or vertical [Default -> Horizontal]*/
+}
+
+body::before{ /*The content that is not in HTML can be put here. Then this content will be showed before body content.*/
+    content: "";
+    position: absolute; /*Content changes position when scrolled because it is positioned relative to the nearest absolute, fixed or relative.*/
+    width: 100%;
+    height: 100dvh;
+    background: rgb(0, 0, 0, 0.15);
+    backdrop-filter: blur(15px);   
+}
+
+.regular-txt {
+    font-weight: 400;
+}
+
+.main{
+    border: solid;
+    width: 300px;
+    height: 496px;
+    z-index: 1; /*Gives priority to different html elements. More the value, prior it will run.*/
+    background: linear-gradient(to top, rgb(0, 0, 0, 0.15), rgb(255, 255, 255, 0.15)); /*0.15 is the opacity or transparency of the color*/
+    border-radius: 12px;
+    backdrop-filter: blur(100px);
+    padding: 20px;
+} 
+
+/*Input Container*/
+.input {
+   position: relative;   
+   margin-bottom: 25px;  
+}
+
+.city {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background: rgb(0, 0, 0, 0.15);
+    outline: none;
+    font-weight: 500; /*Defines the degree of boldness*/
+    transition: 0.25s border;
+    padding-right: 45px;
+}
+
+.city:focus {
+    border: 3px solid rgb(0, 0, 0, 0.15);
+}
+
+.city::placeholder {
+    color: rgb(255, 255, 255, 0.75);
+}
+
+.search {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%); /*Applies visual transformation to an element*/
+    background: none;
+    display: flex;
+    border: none;
+    cursor: pointer; /*This changes the cursor to the hand shape whenever the cursor is brought upon it*/
+}
+/*End Input Container*/
+
+/*Weather Container*/
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.location-date {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 6px; /*Puts gap between the location icon and the Country name*/
+}
+
+.weather-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-summary-img {
+    width: 120px;
+    height: 120px;
+}
+
+.weather-summary-info {
+    text-align: end;
+}
+
+.weather-condition {
+    display: flex;
+    justify-content: space-between;
+}
+/*End Weather Container*/
+
+/*Forecast Container*/
+.condition-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.forecast-items {
+    display: flex;
+    gap: 15px;
+    overflow: scroll;
+    padding-bottom: 12px;
+}
+
+.forecast-items::-webkit-scrollbar {
+    height: 8px;   
+}
+
+.forecast-items::-webkit-scrollbar-track {
+    background: rgb(0, 0, 0, 0.1);
+    border-radius: 99px;
+}
+
+.forecast-items::-webkit-scrollbar-thumb {
+    background: rgb(0, 0, 0, 0.15);
+    border-radius: 99px;
+}
+
+.forecast-item {
+    min-width: 70px;
+    background: rgb(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    align-items: center;
+    border-radius: 12px;
+    transition: 0.3s background; /*Smoothly changes a property's (background in this case) values over a period of time*/
+}
+
+.forecast-item:hover {
+    background: rgb(255, 255, 255, 0.15);
+}
+
+.forecast-item-img {
+    width: 35px;
+    height: 35px;
+}
+/*End Forecast Container*/
+
+/*Section: Message*/
+.section-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    margin-top: 25%;
+}
+
+.section-message img {
+    height: 180px;
+    width: fit-content;
+}
+/*End Section: Message*/
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    overflow: hidden; /*This starts when the content inside the box is too much to fit in the box*/
+}
+
+.rain::before, .snow::before, .thunderstorm::before {
+    content: ""; /*Whatever is written inside works like a html text*/
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100dvh;
+    pointer-events: none; /*Controls whether an element can respond to pointer or mouse interactions*/
+}
+
+.rain::before {
+    background-image: url("assets/Gif/Rain.gif");
+    opacity: 0.2;
+}
+
+.snow::before {
+    background-image: url("assets/Gif/Snow.gif");
+    opacity: 0.2;
+}
+
+.thunderstorm::before {
+    background-image: url("assets/Gif/Thunderstorm.gif");
+    opacity: 0.2;
+}
+
+.logo {
+    width: 300px;
+    height: 200px;
+    z-index: 1;
+    transform: translate(100px, -200px); 
+}
+
+.gwind {
+    width: 300px;
+    height: 200px;
+    z-index: 1;
+    transform: translate(-210px, -50px);
+}
+
+.gtemp {
+    width: 300px;
+    height: 200px;
+    z-index: 1;
+    transform: translate(-210px, -200px);
+}
+
+.ghumidity {
+    width: 200px;
+    height: 200px;
+    z-index: 1;
+    transform: translate(-450px, -50px);
+}
+
+.button {
+    z-index: 1;
+    display: flex;
+    margin-left: 700px;
+    justify-content: center;
+    align-items: center;
+    background: rgb(5, 5, 5, 0.4);
+    overflow: hidden;
+    transform: scale(1.5);
+    padding: 15px 40px;
+    border: none;
+    outline: none;
+    color: #FFF;
+    cursor: pointer;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(64, 2, 157, 0.4),  /*used to add shadow effects to the box*/
+                0 0 20px rgba(0, 43, 255, 0.2);
+}
+
+.button:hover::after{
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #333;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+.button:hover::before{
+    content: "";
+    background: linear-gradient(
+        45deg, #1385b7, #b5e6eb, #054279, #a6cee8, #00FFD5, #002BFF, #eef6e9, #022a5b
+    );
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 600%;
+    z-index: -1;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    filter: blur(8px);
+    animation: glowing 20s linear infinite; /*One step more than transition, allows to create complex and time-based visual effects on elements*/
+    transition: opacity 0.3s ease-in-out;
+    border-radius: 10px;
+    opacity: 1;
+}
+
+@keyframes glowing {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
+}
+
+.button:active::after{
+    background: transparent;
+}
+
